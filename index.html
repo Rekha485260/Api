@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Synchronous vs Asynchronous Example</title>
+</head>
+<body>
+  <h1>JavaScript: Sync, Async, Promise & Async/Await</h1>
+  <pre id="output"></pre>
+
+  <script>
+    const out = document.getElementById("output");
+    function log(msg) {
+      out.textContent += msg + "\n";
+    }
+
+    // 1. Synchronous example
+    log("---- Synchronous ----");
+    log("Task 1");
+    log("Task 2");
+    log("Task 3");
+
+    // 2. Asynchronous (setTimeout)
+    log("\n---- Asynchronous (setTimeout) ----");
+    log("Task A");
+    setTimeout(() => log("Task B (delayed 2s)"), 2000);
+    log("Task C");
+
+    // 3. Promise example
+    log("\n---- Promise ----");
+    const promiseTask = new Promise((resolve) => {
+      setTimeout(() => resolve("Promise resolved after 1s"), 1000);
+    });
+
+    promiseTask.then(result => log(result));
+
+    // 4. Async / Await example
+    log("\n---- Async / Await ----");
+    async function asyncFunction() {
+      log("Async Task 1");
+      const result = await new Promise(resolve =>
+        setTimeout(() => resolve("Async Task 2 (awaited result)"), 1500)
+      );
+      log(result);
+      log("Async Task 3");
+    }
+
+    asyncFunction();
+  </script>
+</body>
+</html>
